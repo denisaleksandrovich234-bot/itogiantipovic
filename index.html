@@ -23,6 +23,18 @@ label.c{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(-
 input[type=text],input[type=number],input[type=date],textarea{font:inherit;font-size:15px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%}
 #im{max-width:100%;margin-top:8px;display:none;border-radius:12px}
 .n{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin:6px 0 10px}.tabs button{flex:1}
+.tw{overflow:auto;max-height:68vh;border-radius:10px;border:1px solid var(--bd);margin:8px 0}
+.tt{border-collapse:separate;border-spacing:0;font-size:13px}.tt td,.tt th{border-right:1px solid #8a5a2a;border-bottom:1px solid #8a5a2a;padding:7px 8px;text-align:center;white-space:nowrap;min-width:78px;cursor:pointer;color:#5a4630}
+.tt th{background:#ff9800;color:#2a1600;position:sticky;top:0;z-index:2;cursor:default}
+.tt td.l,.tt th.l{position:sticky;left:0;min-width:118px;background:#ffc58a;color:#2a1600;font-weight:700;text-align:left;z-index:3;cursor:default}
+.tt th.l{z-index:4}.tt th.t{background:#ffd54a}.tt td.s{outline:3px solid #2d6bff;outline-offset:-3px}
+.bar select{flex:1}
+.wn{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid #e5484d;background:rgba(229,72,77,.12);font-size:13px}.wn div{margin:3px 0}
+.wn2{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-size:13px}.wn2 div{margin:3px 0}
+.tt td.w{box-shadow:inset 0 0 0 3px #e5101d}.tt td.w2{outline:2px dashed #7a0010;outline-offset:-3px}
+.tt td.hn{position:relative}.tt td.hn::after{content:"";position:absolute;top:0;right:0;border-top:11px solid #d32f2f;border-left:11px solid transparent}
+.chip{padding:8px 12px;border-radius:99px;border:2px solid transparent;font-weight:600}.chip.on{border-color:var(--tx)}
 label select{width:100%}
 #gate{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:var(--bg);z-index:9}
 #gate .b{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;max-width:420px;width:100%;text-align:center}
@@ -36,12 +48,14 @@ label select{width:100%}
 </style></head><body><div id="gate"><div class="b" id="gb"></div></div>
 <div class="w" style="display:none">
 <h1>Itogiantipovic</h1>
+<div class="tabs"><button id="tb1" class="p">Итоги</button><button id="tb2">Таблица неактивов</button></div>
+<div id="v1">
 <canvas id="cv" width="1254" height="1254"></canvas>
 <div class="bar"><button class="p" id="dl">Скачать PNG</button>
 <select id="th"></select>
 <button id="rs">Сбросить</button><button id="ins" style="display:none">Установить приложение</button></div>
 <img id="im" alt=""><div class="n" id="hint"></div>
-<div id="form"></div>
+<div id="form"></div></div><div id="trk" style="display:none"></div>
 </div>
 <script>
 var L=["Общее состояние форума","Скорость ответов на форуме","Качество ответов в жалобах/обращениях","Обработка ветки поддержки","Выполнение ежедневных задач","Обработка массовой выгрузки"];
@@ -69,7 +83,7 @@ T(o.nm,x0+98,y0+38,38,"#fff","left",1,x1-x0-250);
 X.fillStyle="#14142a";RR(x1-135,y0+14,123,52,10);X.fill();X.strokeStyle="#5a5a6e";X.lineWidth=1;X.stroke();
 T(String(o.b),x1-74,y0+32,26,"#fff","center",1);T("блокировок",x1-74,y0+54,13,"#fff","center");
 T("Ответственный:",x0+12,y0+88,fs-1,"#fff","left",1);T((o.r||o.tg)?(o.r+" | "+o.tg):"",x1-14,y0+88,fs-1,"#fff","right");
-L.forEach(function(l,i){var y=y0+rs+i*gap;X.fillStyle=o.col;X.beginPath();X.arc(x0+24,y,8,0,7);X.fill();T(l,x0+46,y,fs,"#fff");T(o.s[i],x1-16,y,fs+2,i<5?scol(o.s[i],o):"#fff","right",1)});
+L.forEach(function(l,i){var y=y0+rs+i*gap;X.fillStyle=o.col;X.beginPath();X.arc(x0+24,y,8,0,7);X.fill();T(l,x0+46,y,fs,"#fff");if(i<5&&av(o)!==0){var pw=(fs+2)*3.4;X.fillStyle=cl(parseInt(o.s[i])||0)+"38";RR(x1-10-pw,y-(fs+10)/2,pw,fs+10,8);X.fill()}T(o.s[i],x1-16,y,fs+2,i<5?scol(o.s[i],o):"#fff","right",1)});
 var y=y0+rs+6*gap;X.fillStyle=o.col;X.beginPath();X.arc(x0+24,y,8,0,7);X.fill();T("Посещаемость собраний",x0+46,y,fs,"#fff");
 var am=o.a.filter(function(v){return v!=-1}),an=am.length;am.forEach(function(v,j){T(v==1?"✔":"✘",x1-16-(an-1-j)*28,y,20,v==1?"#3cdc5a":"#ff3c3c","right",1)})
 var cy=y+22;X.strokeStyle=o.col;X.lineWidth=2;RR(x0+14,cy,x1-x0-28,y1-12-cy,12);X.stroke();
@@ -133,7 +147,7 @@ function fld(lab,get,set,o){o=o||{};var i=el(o.ta?"textarea":"input",{type:o.num
 function sel(lab,get,set){var s=el("select",{});[["-1","— нет —"],["1","✔"],["0","✘"]].forEach(function(q){s.append(el("option",{value:q[0],textContent:q[1]}))});s.value=String(get());s.onchange=function(){set(+s.value);upd()};return el("label",{},[lab,s])}
 var WL,TL,SG;
 function av(o){var n=0,k=0;for(var i=0;i<5;i++){var v=parseInt(o.s[i]);if(!isNaN(v)){n+=v;k++}}return k?n/k:0}
-function cl(n){return n>=9?"#46e678":n>=8?"#ffffff":n>=6?"#ffc828":"#ff4650"}
+function cl(n){return n>=9?"#46e678":n>=7?"#ffc828":"#ff4650"}
 function scol(s,o){return av(o)===0?"#fff":cl(parseInt(s)||0)}
 function ap(o,x1,cy,fs){var a=av(o);if(a===0)return;var c=cl(a);X.fillStyle="#14142a";RR(x1-138,cy+8,112,26,13);X.fill();X.strokeStyle=c;X.lineWidth=2;X.stroke();T("Ср. "+a.toFixed(1),x1-82,cy+21,fs,c,"center",1)}
 function sug(){if(!SG)return;SG.innerHTML="";SG.append(el("div",{className:"n",textContent:"Подсказка: специалист недели (сначала средний балл, потом блокировки)"}));
@@ -151,7 +165,14 @@ function wkc(){var m=/^(\d+)-(\d+)-(\d+)$/.exec(dt.value);if(!m){hn.textContent=
 dt.oninput=wkc;WL=fld("Тех. специалист недели",function(){return S.win},function(v){S.win=v});TL=fld("Его тег",function(){return S.wtag},function(v){S.wtag=v});
 g0.append(fld("Заголовок 1",function(){return S.t1},function(v){S.t1=v},{f:1}),fld("Заголовок 2",function(){return S.t2},function(v){S.t2=v},{f:1}),el("label",{className:"f"},["Начало недели (понедельник) — период подставится сам",dt]),hn,fs_,
 WL,TL,fld("Текст внизу справа",function(){return S.note},function(v){S.note=v},{f:1,ta:1}));
-SG=el("div",{className:"sg f"});g0.append(SG);d0.append(g0);F.append(d0);sug();
+var ab=el("button",{textContent:"Отметки собраний из таблицы",className:"f"}),am=el("div",{className:"n f",textContent:window.AM||"1-я отметка — Forum, 2-я — Logs: ✘, если в таблице на неделе есть «Пропуск»."});
+ab.onclick=function(){var wk=S.wk;if(!wk){var m=/(\d\d)\.(\d\d)\.(\d{4})/.exec(S.sub||"");if(m)wk=m[3]+"-"+m[2]+"-"+m[1]}
+if(!window.itogiAtt){am.textContent="Таблица ещё загружается или нет доступа. Подождите пару секунд и нажмите снова.";return}
+if(!wk){am.textContent="Выберите «Начало недели» (дату) выше.";return}
+am.textContent="Загружаю…";
+window.itogiAtt(wk,S.cards.map(function(o){return o.n})).then(function(r){var t=[],tot=0;S.cards.forEach(function(o){var q=r[o.n];if(q&&q.ok){o.a[0]=q.f?0:1;o.a[1]=q.l?0:1;tot+=q.f+q.l;t.push(o.n+" "+o.nm+": Forum "+(q.f?"✘ ("+q.f+")":"✔")+", Logs "+(q.l?"✘ ("+q.l+")":"✔"))}else t.push(o.n+" "+o.nm+": нет в таблице")});
+window.AM=(tot?"Готово. ":"За неделю с "+wk+" в таблице нет ни одного «Пропуска», поэтому везде ✔. Проверьте дату недели. ")+t.join(" · ");build();upd()}).catch(function(e){am.textContent="Не получилось: "+(e.code||e.message)})};
+g0.append(ab,am);SG=el("div",{className:"sg f"});g0.append(SG);d0.append(g0);F.append(d0);sug();
 S.cards.forEach(function(o){var d=el("details",{},[el("summary",{textContent:o.n+" | "+o.nm})]),g=el("div",{className:"g"});
 g.append(fld("Блокировок",function(){return o.b},function(v){o.b=v},{num:1}),fld("Ник ответственного",function(){return o.r},function(v){o.r=v}),fld("Тег",function(){return o.tg},function(v){o.tg=v},{f:1}));
 L.forEach(function(l,i){var gt=function(){return o.s[i]},st=function(v){o.s[i]=v};g.append(i<5?sc(l,gt,st):fld(l,gt,st))});
@@ -170,28 +191,82 @@ document.getElementById("ins").onclick=function(){if(dip){dip.prompt();dip=null;
 window.addEventListener("appinstalled",function(){document.getElementById("ins").style.display="none"});
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 setTimeout(function(){var w=document.querySelector(".w"),g=document.getElementById("gate"),ok="";try{ok=localStorage.getItem("itogi_ok")}catch(e){}if(w.style.display==="none"&&g.style.display!=="flex"&&ok)w.style.display=""},5000);
+function tab(n){document.getElementById("v1").style.display=n==1?"":"none";document.getElementById("trk").style.display=n==2?"":"none";document.getElementById("tb1").className=n==1?"p":"";document.getElementById("tb2").className=n==2?"p":""}
+document.getElementById("tb1").onclick=function(){tab(1)};document.getElementById("tb2").onclick=function(){tab(2)};
 build();draw();
 </script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,onSnapshot,setDoc,updateDoc,deleteDoc,collection,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getDoc,getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc,onSnapshot,setDoc,updateDoc,deleteDoc,deleteField,collection,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 var cfg={apiKey:"AIzaSyBNRB4QcjWwmB2ci19ffVk9GcN467BPFS8",authDomain:"itogiantipovic.firebaseapp.com",projectId:"itogiantipovic",storageBucket:"itogiantipovic.firebasestorage.app",messagingSenderId:"947472018120",appId:"1:947472018120:web:7505d080d04d50f536d3fd"};
 var ADMIN="denisaleksandrovich234@gmail.com";
-var app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+var app=initializeApp(cfg),auth=getAuth(app),db;try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}
 var $=function(i){return document.getElementById(i)},Wp=document.querySelector(".w"),G=$("gate"),GB=$("gb"),unMe=null,unAll=null,adm=null,ub=null;
 function E(t,p,k){var e=document.createElement(t);for(var a in p)e[a]=p[a];(k||[]).forEach(function(c){e.append(c)});return e}
-function showEd(on){Wp.style.display=on?"":"none";G.style.display=on?"none":"flex"}
+function showEd(on){if(on)startTrack();Wp.style.display=on?"":"none";G.style.display=on?"none":"flex"}
 function gate(h,t,btns,err){GB.innerHTML="";GB.append(E("h2",{textContent:h}),E("p",{textContent:t}));btns.forEach(function(b){var x=E("button",{textContent:b[0],className:b[2]?"":"p"});x.onclick=b[1];GB.append(x)});if(err)GB.append(E("div",{className:"e",textContent:err}));showEd(false)}
 function login(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){gate("Itogiantipovic","Войдите через Google, чтобы запросить доступ.",[["Войти через Google",login]],"Не удалось войти: "+(e.code||e.message))})}
 function out(){try{localStorage.removeItem("itogi_ok")}catch(e){}signOut(auth)}
 function bar(u,isA){if(ub)ub.remove();ub=E("div",{className:"ub"},[E("span",{textContent:u.email+(isA?" · админ":"")})]);var b=E("button",{textContent:"Выйти"});b.onclick=out;ub.append(b);Wp.prepend(ub)}
-function watchAll(){var d=E("details",{open:true},[E("summary",{textContent:"Модерация доступа"})]),list=E("div");d.append(list);adm=d;Wp.insertBefore(d,$("form"));
+function watchAll(){var d=E("details",{open:true},[E("summary",{textContent:"Модерация доступа"})]),list=E("div");d.append(list);adm=d;$("form").before(d);
 unAll=onSnapshot(query(collection(db,"access"),orderBy("ts","desc")),function(sn){list.innerHTML="";if(sn.empty)list.append(E("div",{className:"n",textContent:"Заявок пока нет."}));
 sn.forEach(function(x){var v=x.data(),id=x.id,row=E("div",{className:"rq"});var nm={pending:"ожидает",approved:"одобрен",denied:"отклонён"}[v.status]||v.status;
 row.append(E("div",{className:"i"},[E("b",{textContent:v.name||"Без имени"}),E("small",{textContent:v.email||""})]),E("span",{className:"st",textContent:nm}));
 [["Одобрить","approved"],["Отклонить","denied"]].forEach(function(q){if(v.status===q[1])return;var b=E("button",{textContent:q[0]});b.onclick=function(){updateDoc(doc(db,"access",id),{status:q[1]}).catch(function(e){alert("Ошибка: "+e.code)})};row.append(b)});
 var dl=E("button",{textContent:"Удалить"});dl.onclick=function(){if(confirm("Удалить заявку?"))deleteDoc(doc(db,"access",id)).catch(function(e){alert("Ошибка: "+e.code)})};row.append(dl);list.append(row)})},function(e){list.textContent="Ошибка загрузки: "+e.code})}
 function cleanup(){if(unMe){unMe();unMe=null}if(unAll){unAll();unAll=null}if(adm){adm.remove();adm=null}if(ub){ub.remove();ub=null}}
+var trkOn=false;
+function startTrack(){if(trkOn)return;trkOn=true;
+var R=$("trk"),LAY=null,MC={},nw=new Date(),Y=nw.getFullYear(),M=nw.getMonth()+1,HALF=nw.getDate()>15?1:0,SH=2,BR="n",RG=false,ST0=null,unM=null,KD="b",KN={f:"Forum",l:"Logs"},NT=false,NO={},RSC=false;
+var ST={"":["Работает","#ffe6d0","#5a4630"],n:["Неактив","#ff9f1a","#2a1600"],a:["Назначен","#7ee081","#06220a"],p:["Пропуск","#ffeb3b","#2a2600"],o:["Отпуск","#7cc4ff","#00243d"]};
+var MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+function ymk(){return "m-"+Y+"-"+String(M).padStart(2,"0")}
+function dim(){return new Date(Y,M,0).getDate()}
+function p2(n){return String(n).padStart(2,"0")}
+var NM=["Red","Green","Blue","Yellow","Orange","Purple","Lime","Pink","Cherry","Black","Indigo","White","Magenta","Crimson","Gold","Azure","Platinum","Aqua","Gray","Ice","Chilli","Choco","Moscow","SPB","UFA","Sochi","Kazan","Samara","Rostov","Anapa","EKB","Krasnodar","Arzamas","Novosib","Grozny","Saratov","Omsk","Irkutsk","Volgograd","Voronezh"];
+function defLay(){var tabs=[],d,i,r,n;for(d=0;d<19;d++){r=[];for(i=1;i<=5;i++){n=d*5+i;r.push({id:"s"+n,l:p2(n)+(NM[n-1]?" · "+NM[n-1]:"")})}tabs.push({id:"d"+(d+1),n:p2(d*5+1)+"-"+p2(d*5+5),rows:r})}return{v:2,tabs:tabs}}
+function btn(t,f,cls,st){var b=E("button",{textContent:t,className:cls||""});b.onclick=f;if(st)b.setAttribute("style",st);return b}
+function put(o){var c={},k;for(k in o){c[k]=o[k]===""?deleteField():o[k];if(o[k]==="")delete MC[k];else MC[k]=o[k]}render();setDoc(doc(db,"track",ymk()),{c:c},{merge:true}).catch(function(e){alert("Не сохранилось: "+e.code)})}
+function putNote(key,tx){if(tx)NO[key]=tx;else delete NO[key];render();var o={};o[key]=tx?tx:deleteField();setDoc(doc(db,"track",ymk()),{nt:o},{merge:true}).catch(function(e){alert("Не сохранилось: "+e.code)})}
+function tap(k,t,r,d){if(NT){var kk=k+"_"+t+"_"+r+"_"+d,tx=prompt("Заметка (пусто — удалить)",NO[kk]||"");if(tx!==null)putNote(kk,tx.trim());return}var p=k+"_"+t+"_"+r+"_";if(RG){if(ST0&&ST0.k===k&&ST0.t===t&&ST0.r===r){var a=Math.min(ST0.d,d),b=Math.max(ST0.d,d),o={},x;for(x=a;x<=b;x++)o[p+x]=BR;ST0=null;put(o)}else{ST0={k:k,t:t,r:r,d:d};render()}}else{var q={};q[p+d]=BR;put(q)}}
+function runs(pf){var o={},c=0,i,j,m=dim();for(i=1;i<=m+1;i++){if(i<=m&&MC[pf+i]==="n")c++;else{if(c>7)for(j=i-c;j<i;j++)o[j]=true;c=0}}return o}
+function warns(){var out=[],n=dim();LAY.tabs.forEach(function(t){t.rows.forEach(function(r){var bd=[],d;for(d=1;d<=n;d++){if(MC["f_"+t.id+"_"+r.id+"_"+d]==="n"&&MC["l_"+t.id+"_"+r.id+"_"+d]==="n")bd.push(p2(d)+"."+p2(M))}
+if(bd.length)out.push("🔴 "+r.l+" (отдел "+t.n+"): неактив и у Forum, и у Logs — "+bd.slice(0,5).join(", ")+(bd.length>5?" и ещё "+(bd.length-5):""));
+["f","l"].forEach(function(k){var pf=k+"_"+t.id+"_"+r.id+"_",c=0,e;for(e=1;e<=n+1;e++){if(e<=n&&MC[pf+e]==="n")c++;else{if(c>7)out.push("🟠 "+r.l+" · "+KN[k]+": неактив "+c+" дн. подряд ("+p2(e-c)+"."+p2(M)+"–"+p2(e-1)+"."+p2(M)+")");c=0}}})})});return out}
+function sv(){setDoc(doc(db,"track","layout"),LAY).catch(function(e){alert("Не сохранилось: "+e.code)});render()}
+function render(){if(!LAY)return;var old=R.querySelector("details"),wo=old&&old.open,keep=!RSC,sy=window.scrollY,sc=[].map.call(R.querySelectorAll(".tw"),function(w){return[w.scrollLeft,w.scrollTop]});RSC=false;R.innerHTML="";var sh=LAY.tabs[SH],n=dim(),d0=HALF?16:1,d1=HALF?n:Math.min(15,n),i,k;
+var nav=E("div",{className:"bar"},[btn("‹",function(){M--;if(M<1){M=12;Y--}ST0=null;RSC=true;sub()}),E("b",{textContent:MN[M-1]+" "+Y}),btn("›",function(){M++;if(M>12){M=1;Y++}ST0=null;RSC=true;sub()}),btn("1–15",function(){HALF=0;ST0=null;RSC=true;render()},HALF?"":"p"),btn("16–"+n,function(){HALF=1;ST0=null;RSC=true;render()},HALF?"p":"")]);
+var br=E("div",{className:"bar"});["","n","a","p","o"].forEach(function(c){var s=ST[c];br.append(btn(s[0],function(){BR=c;render()},"chip"+(BR===c?" on":""),"background:"+s[1]+";color:"+s[2]))});
+br.append(btn(RG?"Диапазон: вкл":"Диапазон: выкл",function(){RG=!RG;if(RG)NT=false;ST0=null;render()},RG?"p":""));br.append(btn(NT?"Заметка: вкл":"Заметка: выкл",function(){NT=!NT;if(NT)RG=false;ST0=null;render()},NT?"p":""));
+var hint=E("div",{className:"n",textContent:NT?"Нажмите на клетку, чтобы добавить или изменить заметку.":RG?"Нажмите первую и последнюю клетку в строке — заполнится весь промежуток.":"Выберите статус и нажимайте на клетки."});
+var tb=E("div",{className:"bar"}),sl=E("select",{});LAY.tabs.forEach(function(t,j){sl.append(E("option",{value:j,textContent:"Отдел "+t.n}))});sl.value=SH;sl.onchange=function(){SH=+sl.value;ST0=null;RSC=true;render()};tb.append(sl);[["f","Forum"],["l","Logs"],["b","Оба"]].forEach(function(q){tb.append(btn(q[1],function(){KD=q[0];ST0=null;RSC=true;render()},KD===q[0]?"p":""))});
+function mkT(kd){var tbl=E("table",{className:"tt"}),hr=E("tr",{},[E("th",{className:"l",textContent:KN[kd]+" "+sh.n})]);
+for(i=d0;i<=d1;i++){var isT=nw.getFullYear()===Y&&nw.getMonth()+1===M&&nw.getDate()===i;hr.append(E("th",{className:isT?"t":"",textContent:p2(i)+"."+p2(M)}))}
+hr.append(E("th",{textContent:"Итого за месяц"}));tbl.append(hr);
+sh.rows.forEach(function(r){var pf=kd+"_"+sh.id+"_"+r.id+"_",tr=E("tr",{},[E("td",{className:"l",textContent:r.l})]);
+var stk=runs(pf),po=(kd==="f"?"l":"f")+"_"+sh.id+"_"+r.id+"_";for(var d=d0;d<=d1;d++)(function(d){var v=MC[pf+d]||"",s=ST[v]||ST[""],sel=ST0&&ST0.k===kd&&ST0.t===sh.id&&ST0.r===r.id&&ST0.d===d;
+var td=E("td",{textContent:s[0],className:(sel?"s ":"")+(v==="n"&&MC[po+d]==="n"?"w ":"")+(stk[d]?"w2 ":"")+(NO[pf+d]?"hn":"")});if(NO[pf+d])td.title=NO[pf+d];td.setAttribute("style","background:"+s[1]+";color:"+s[2]+(v?";font-weight:700":""));td.onclick=function(){tap(kd,sh.id,r.id,d)};tr.append(td)})(d);
+var cn=0,cp=0,co=0,ca=0;for(k=1;k<=n;k++){var z=MC[pf+k];if(z==="n")cn++;else if(z==="p")cp++;else if(z==="o")co++;else if(z==="a")ca++}
+tr.append(E("td",{textContent:(Object.keys(stk).length?"⚠ ":"")+(ca?"Назн "+ca+" ":"")+(cn?"Н "+cn+" ":"")+(cp?"П "+cp+" ":"")+(co?"О "+co:"")||"—"}));tbl.append(tr)});
+return E("div",{className:"tw"},[tbl])}
+var wraps=(KD==="b"?["f","l"]:[KD]).map(mkT);
+var ds=E("details",{},[E("summary",{textContent:"Настроить строки и листы"})]),gg=E("div",{className:"g"});ds.open=!!wo;
+var nm=E("input",{type:"text",value:sh.n});nm.onchange=function(){sh.n=nm.value||sh.n;sv()};gg.append(E("label",{className:"f"},["Название листа",nm]));
+sh.rows.forEach(function(r,ri){var inp=E("input",{type:"text",value:r.l});inp.onchange=function(){r.l=inp.value||r.l;sv()};gg.append(E("label",{},["Строка "+(ri+1),inp]),btn("Удалить",function(){if(confirm("Удалить строку «"+r.l+"»?")){sh.rows.splice(ri,1);sv()}}))});
+var ni=E("input",{type:"text",placeholder:"Например: ТС 96-100"});gg.append(E("label",{},["Новая строка",ni]),btn("Добавить",function(){if(ni.value.trim()){sh.rows.push({id:"r"+Date.now().toString(36),l:ni.value.trim()});sv()}}));
+gg.append(btn("Добавить лист",function(){var t=prompt("Название нового листа");if(t){LAY.tabs.push({id:"t"+Date.now().toString(36),n:t,rows:[]});SH=LAY.tabs.length-1;sv()}}));
+if(LAY.tabs.length>1)gg.append(btn("Удалить этот лист",function(){if(confirm("Удалить лист «"+sh.n+"» вместе со строками?")){LAY.tabs.splice(SH,1);SH=0;sv()}}));
+ds.append(gg);var wl=warns(),wd=E("div",{className:"wn"});wl.slice(0,8).forEach(function(x){wd.append(E("div",{textContent:x}))});if(wl.length>8)wd.append(E("div",{textContent:"…и ещё "+(wl.length-8)}));
+var nts=[];(KD==="b"?["f","l"]:[KD]).forEach(function(kd){sh.rows.forEach(function(r){for(var d=1;d<=n;d++){var tx=NO[kd+"_"+sh.id+"_"+r.id+"_"+d];if(tx)nts.push(r.l+" · "+KN[kd]+" · "+p2(d)+"."+p2(M)+" — "+tx)}})});
+var nd=E("div",{className:"wn2"});if(nts.length){nd.append(E("div",{textContent:"Заметки отдела "+sh.n+":"}));nts.forEach(function(x){nd.append(E("div",{textContent:x}))})}
+R.append(nav,br,hint,tb);if(wl.length)R.append(wd);wraps.forEach(function(w){R.append(w)});if(nts.length)R.append(nd);R.append(ds);if(keep){R.querySelectorAll(".tw").forEach(function(w,i){if(sc[i]){w.scrollLeft=sc[i][0];w.scrollTop=sc[i][1]}});window.scrollTo(0,sy)}}
+function sub(){if(unM)unM();MC={};NO={};unM=onSnapshot(doc(db,"track",ymk()),function(s){MC=s.exists()?(s.data().c||{}):{};NO=s.exists()?(s.data().nt||{}):{};render()},function(e){R.textContent="Нет доступа к таблице ("+e.code+"). Обновите правила Firestore."});render()}
+window.itogiAtt=async function(wk,nums){var m=/^(\d+)-(\d+)-(\d+)$/.exec(wk||"");if(!m)throw new Error("Нет даты");if(!LAY)throw new Error("Таблица не загружена");var a=Date.UTC(+m[1],+m[2]-1,+m[3]),days=[],ks={},docs={},i,k;
+for(i=0;i<7;i++){var dd=new Date(a+i*864e5),mk=dd.getUTCFullYear()+"-"+p2(dd.getUTCMonth()+1);days.push([mk,dd.getUTCDate()]);ks[mk]=1}
+for(k in ks){var sn=await getDoc(doc(db,"track","m-"+k));docs[k]=sn.exists()?(sn.data().c||{}):{}}
+var res={};nums.forEach(function(num){var rid="s"+num,tab=null;LAY.tabs.forEach(function(t){t.rows.forEach(function(r){if(r.id===rid)tab=t})});var f=0,l=0;if(tab)days.forEach(function(x){var c=docs[x[0]];if(c["f_"+tab.id+"_"+rid+"_"+x[1]]==="p")f++;if(c["l_"+tab.id+"_"+rid+"_"+x[1]]==="p")l++});res[num]={f:f,l:l,ok:!!tab}});return res};
+onSnapshot(doc(db,"track","layout"),function(s){if(s.exists()&&s.data().v===2)LAY=s.data();else{LAY=defLay();setDoc(doc(db,"track","layout"),LAY).catch(function(){})}if(SH>=LAY.tabs.length)SH=0;render()},function(e){R.textContent="Нет доступа к таблице ("+e.code+"). Обновите правила Firestore."});
+sub()}
 onAuthStateChanged(auth,function(u){cleanup();
 if(!u){gate("Itogiantipovic","Редактор итогов работы техспециалистов. Войдите через Google, чтобы запросить доступ.",[["Войти через Google",login]]);return}
 var ok="";try{ok=localStorage.getItem("itogi_ok")||""}catch(e){}
